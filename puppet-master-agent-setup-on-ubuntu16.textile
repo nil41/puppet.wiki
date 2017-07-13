@@ -1,0 +1,41 @@
+on master:-
+//change hostname 
+//entry in /etc/hosts
+//install package
+
+#puppet cert list -all
+
+#puppet cert sign HOSTNAMEincluding.ec2.internel        //to sign agent cert  (use HOSTNAME)
+
+
+cd to manifest
+
+vi site.pp
+
+ node "" {
+   package {'git':
+    name => 'git',
+	ensure => installed,
+      }
+  } 
+  
+#puppet parser validate site.pp     //check 
+  
+---------------------------
+on agent:-
+//change hostname
+//entry in /etc/hosts
+//install package
+
+#puppet agent --no-daemonize --onetime --verbose         //to send request
+
+#puppet agent --enable            //some issue
+
+#puppet agent --server servErhosNm        
+
+#git --version    //if already installed then remove it #apt-get remove git
+
+#puppet agent -t
+
+#git --version
+===========================================
